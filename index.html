@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- =========================================
+         META
+    ========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shayn's desktop</title>
+
+    <!-- =========================================
+         FONTS
+    ========================================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- =========================================
+         STYLES
+    ========================================== -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/icons/cat.png">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+        INTRO SCREEN 
+    ========================================== -->
+    <div id="bootScreen" class="boot-screen">
+        <div class="boot-content">
+            <h1 class="boot-title">SHAYN'S DESKTOP</h1>
+            <button id="startBootBtn" class="boot-button">
+                click to start
+            </button>
+
+            <div class="boot-bar hidden">
+                <div class="boot-progress" id="bootProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         AUDIO ELEMENTS
+    ========================================== -->
+    <audio id="clickSound" src="assets/music/pop.mp3" preload="auto"></audio>
+    <audio id="bgMusic" src="assets/music/loveletter.mp3" loop></audio>
+
+    <audio id="note1" src="assets/music/piano1.mp3"></audio>
+    <audio id="note2" src="assets/music/piano2.mp3"></audio>
+    <audio id="note3" src="assets/music/piano3.mp3"></audio>
+    <audio id="note4" src="assets/music/piano4.mp3"></audio>
+    <audio id="note5" src="assets/music/piano5.mp3"></audio>
+
+    <audio id="bootSound" preload="auto">
+        <source src="assets/music/startup.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="uiSwitchSound" src="assets/music/on.MP3" preload="auto"></audio>
+    <audio id="uiToggleSound" src="assets/music/off.MP3" preload="auto"></audio>
+
+    <!-- =========================================
+         BACKGROUND WAVE
+    ========================================== -->
+    <div class="bg-wave">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path id="wavePath" fill="var(--wave1)" d="M0,160 
+                   C240,220 480,100 720,160 
+                   C960,220 1200,100 1440,160 
+                   L1440,320 L0,320 Z">
+            </path>
+        </svg>
+    </div>
+
+
+    <!-- =========================================
+         TOP CONTROLS
+    ========================================== -->
+    <div class="theme-toggle" onclick="toggleDark()">
+        <svg class="theme-icon" viewBox="0 0 24 24">
+            <path class="sun-icon"
+                d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5 5l-1.5-1.5M19.5 19.5L18 18M5 19l-1.5 1.5M19 5l-1.5-1.5M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            <path class="moon-icon" d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" />
+        </svg>
+    </div>
+
+
+    <div class="volume-toggle" onclick="toggleSound()">
+        <svg class="volume-icon" viewBox="0 0 24 24">
+            <!-- speaker -->
+            <path class="speaker" d="M4 9v6h4l5 4V5L8 9H4z" />
+            <!-- sound waves -->
+            <path class="wave1" d="M16 9a4 4 0 010 6" />
+            <path class="wave2" d="M18.5 7a7 7 0 010 10" />
+        </svg>
+    </div>
+
+
+    <!-- =========================================
+         MAIN WINDOW
+    ========================================== -->
+    <main class="window">
+
+        <div class="window-header">
+            home
+        </div>
+
+        <div class="window-body" id="screen">
+
+            <!-- HERO -->
+            <section class="hero">
+                <h1>
+                    hi! i'm <span>shayn</span> 🐾
+                </h1>
+                <p class="roles">
+                    web & graphic designer · video editor · social media manager
+                </p>
+            </section>
+
+            <!-- DESKTOP ICONS -->
+            <section class="desktop">
+
+                <!-- ABOUT -->
+                <div class="icon" onclick="playClick(); openWindow('About')">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="35" r="15" />
+                        <path d="M30 75c0-15 40-15 40 0" />
+                    </svg>
+                    <p>about</p>
+                </div>
+
+                <!-- WORK -->
+                <div class="icon" onclick="playClick(); openWindow('Work')">
+                    <svg viewBox="0 0 100 100">
+                        <rect x="20" y="40" width="60" height="35" rx="8" />
+                        <path d="M30 40v-10h40v10" />
+                    </svg>
+                    <p>work</p>
+                </div>
+                <!-- RESUME -->
+                <div class="icon" onclick="playClick(); openWindow('Resume')">
+                    <svg viewBox="0 0 100 100">
+                        <!-- paper -->
+                        <rect x="25" y="20" width="50" height="60" rx="6" />
+                        <!-- lines -->
+                        <line x1="35" y1="40" x2="65" y2="40" stroke="currentColor" stroke-width="4" />
+                        <line x1="35" y1="50" x2="65" y2="50" stroke="currentColor" stroke-width="4" />
+                        <line x1="35" y1="60" x2="55" y2="60" stroke="currentColor" stroke-width="4" />
+                    </svg>
+                    <p>resume</p>
+                </div>
+                <!-- FAQ -->
+                <div class="icon" onclick="playClick(); openWindow('FAQ')">
+                    <svg viewBox="0 0 100 100">
+                        <rect x="25" y="25" width="50" height="60" rx="12" />
+                        <text x="50" y="60" text-anchor="middle" font-size="30" fill="currentColor">?</text>
+                    </svg>
+                    <p>faq</p>
+                </div>
+
+                <!-- LINKS -->
+                <div class="icon" onclick="playClick(); openWindow('Links')">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M35 50c0-10 10-15 20-10l10 10c5 5 5 15-5 20-10 5-20 0-20-10" />
+                        <path d="M65 50c0 10-10 15-20 10l-10-10c-5-5-5-15 5-20 10-5 20 0 20 10" />
+                    </svg>
+                    <p>links</p>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="icon" onclick="playClick(); openWindow('Contact')">
+                    <svg viewBox="0 0 100 100">
+                        <rect x="20" y="35" width="60" height="40" rx="8" />
+                        <path d="M20 35l30 25 30-25" />
+                    </svg>
+                    <p>contact</p>
+                </div>
+
+
+            </section>
+
+        </div>
+    </main>
+
+
+    <!-- =========================================
+         FOOTER SOCIALS
+    ========================================== -->
+    <div class="footer">
+        <div class="footer-socials">
+
+            <a href="https://x.com/imyassyg" target="_blank" aria-label="Twitter">
+                <svg viewBox="0 0 24 24">
+                    <path d="M22 5.8c-.8.4-1.6.6-2.5.8
+                .9-.5 1.6-1.3 1.9-2.3
+                -.8.5-1.8.9-2.8 1.1
+                a4.3 4.3 0 0 0-7.4 3v1
+                A12 12 0 0 1 3 4.9
+                a4.3 4.3 0 0 0 1.3 5.8
+                c-.7 0-1.4-.2-2-.5
+                0 2 1.4 3.8 3.4 4.2
+                -.6.2-1.3.2-1.9.1
+                .5 1.7 2.1 2.9 4 2.9
+                A8.6 8.6 0 0 1 2 19.5
+                12 12 0 0 0 8.3 21
+                c7.6 0 11.8-6.3 11.8-11.8
+                v-.5c.8-.6 1.5-1.3 2-2z" />
+                </svg>
+            </a>
+
+            <a href="https://www.youtube.com/@yassymazing" target="_blank" aria-label="YouTube">
+                <svg viewBox="0 0 24 24">
+                    <path d="M23 12s0-3-1-4.3
+                c-.9-1-1.9-1-2.4-1.1
+                C16.6 6.3 12 6.3 12 6.3
+                h0s-4.6 0-7.6.3
+                c-.5.1-1.5.1-2.4 1.1
+                C1 9 1 12 1 12
+                s0 3 1 4.3
+                c.9 1 2.1 1 2.6 1.1
+                1.9.2 7.4.3 7.4.3
+                s4.6 0 7.6-.3
+                c.5-.1 1.5-.1 2.4-1.1
+                1-1.3 1-4.3 1-4.3z
+                M9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+                </svg>
+            </a>
+
+            <a href="https://www.instagram.com/imyassyg/" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 2h10a5 5 0 0 1 5 5v10
+                a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7
+                a5 5 0 0 1 5-5zm5 5
+                a5 5 0 1 0 0 10
+                5 5 0 0 0 0-10zm6-1.3
+                a1.3 1.3 0 1 1-2.6 0
+                1.3 1.3 0 0 1 2.6 0z" />
+                </svg>
+            </a>
+        </div>
+        <div class="footer-copy"> © Shayna Goles 2026</div>
+    </div>
+    </footer>
+
+
+    <!-- =========================================
+         CAT MUSIC BUTTON
+    ========================================== -->
+    <div class="cat-invite" onclick="toggleMusic()">
+
+        <div class="cat-text">touch me</div>
+        <div class="cat-arrow">➜</div>
+
+        <div class="cat-notes">
+            <span>♪</span>
+            <span>♫</span>
+            <span>♩</span>
+        </div>
+
+        <div class="cat-image">
+            <div class="cat-inner">
+                <img src="assets/photos/cat.png" alt="cat">
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         SCRIPT
+    ========================================== -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
